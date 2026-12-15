@@ -1,0 +1,6 @@
+{
+  "/api/auth/[action]/route": "app/api/auth/[action]/route.js",
+  "/login/page": "app/login/page.js",
+  "/setup/page": "app/setup/page.js",
+  "/dashboard/page": "app/dashboard/page.js"
+}
