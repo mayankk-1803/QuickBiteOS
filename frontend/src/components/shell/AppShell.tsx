@@ -61,6 +61,7 @@ export const AppShell: React.FC<{
     try {
       const response = await fetch('/api/auth/logout', {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: '{}',
       });

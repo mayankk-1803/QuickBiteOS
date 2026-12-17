@@ -24,6 +24,7 @@ export function AuthPage({ mode }: { mode: 'register' | 'login' }) {
     try {
       const response = await fetch(`/api/auth/${verifying ? 'verify' : mode}`, {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(verifying ? { email, code, requestId } : { email, name }),
       });

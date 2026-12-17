@@ -28,7 +28,7 @@ async function forwardAuth(request: Request, { params }: RouteContext) {
   }
 
   const headers = new Headers();
-  for (const name of ['content-type', 'cookie', 'sec-fetch-site']) {
+  for (const name of ['content-type', 'cookie', 'origin', 'sec-fetch-site']) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }
@@ -46,8 +46,9 @@ async function forwardAuth(request: Request, { params }: RouteContext) {
       responseHeaders.append('Set-Cookie', cookie);
     }
     return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
-  } catch {
-    return Response.json({ error: 'The authentication server is unavailable. Please try again.' }, {
+  } catch (error) {
+    console.error('Auth proxy failed:', error instanceof Error ? error.message : 'Unknown error');
+    return Response.json({ error: 'Could not reach the authentication backend. Check that it is running and BACKEND_URL is correct.' }, {
       status: 503,
       headers: noStore,
     });

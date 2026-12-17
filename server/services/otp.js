@@ -51,10 +51,13 @@ export async function issueCode({ email, name, purpose, requestId }) {
     await sendVerificationEmail(email, code);
   } catch (error) {
     await AuthChallenge.deleteOne({ _id: email, requestId });
-    console.error('Verification email delivery failed:', error.name);
-    return { status: 503, error: 'Could not send the code. Please try again.' };
+    console.error('Verification email delivery failed:', error.message, error.cause?.code ?? '');
+    if (error.providerStatus === 401 || error.providerStatus === 403) {
+      return { status: 502, error: 'EmailJS rejected the server request. Check the EmailJS account API access settings.' };
+    }
+    return { status: 502, error: 'The email provider could not send the code. Please try again.' };
   }
-  return { status: 202 };
+  return { status: 200 };
 }
 
 export async function consumeCode({ email, requestId, code }) {

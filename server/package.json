@@ -7,11 +7,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "node --env-file=.env --watch index.js",
-    "start": "node --env-file-if-exists=.env index.js"
+    "dev": "nodemon index.js",
+    "start": "node index.js"
   },
   "dependencies": {
     "express": "^5.1.0",
-    "mongoose": "^9.13.5"
+    "mongoose": "^9.13.5",
+    "nodemon": "^3.1.14"
   }
 }

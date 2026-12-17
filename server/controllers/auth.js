@@ -21,7 +21,7 @@ async function requestCode(req, res, purpose) {
 
   const requestId = createRequestId();
   if (purpose === 'login' && !(await User.exists({ _id: email }))) {
-    return res.status(202).json({ requestId });
+    return res.status(200).json({ requestId });
   }
 
   const { status, error } = await issueCode({ email, name, purpose, requestId });
